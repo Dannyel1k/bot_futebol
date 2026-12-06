@@ -34,7 +34,7 @@ LIGAS_PRIORIDADE_1 = {
 LIGAS_PRIORIDADE_2 = {
     # Estaduais do Brasil e afins
     603: "Baiano", 624: "Carioca", 604: "Cearense", 477: "Gauchão",
-    621: "Mineiro",  # VERIFICAR: 629 (que você passou) é a Supercopa; veja nota na resposta
+    621: "Mineiro",  # VERIFICAR: 629 (que você passou) é a Supercopa; veja nota no README/resposta
     618: "Paranaense", 475: "Paulista", 476: "Copinha", 74: "Brasileirão Feminino",
     # Segundas divisões europeias e copas
     40: "Championship", 45: "FA Cup", 48: "EFL Cup", 141: "LaLiga 2",
