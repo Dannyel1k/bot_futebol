@@ -4,6 +4,7 @@
 import os
 import re
 import sys
+import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -15,6 +16,7 @@ QTD_BINGO = 8                    # jogos do bilhete maior
 MAX_REQUISICOES_PREDICTION = 20  # trava p/ nunca estourar as 100 req/dia do plano grátis
 TIMEZONE = "America/Recife"
 PROB_MINIMA = 50                 # % mínima da maior probabilidade (casa ou fora)
+PAUSA_ENTRE_REQUISICOES = 6.5    # segundos; mantém abaixo de 10 req/min do plano grátis
 
 API_BASE = "https://v3.football.api-sports.io"
 
@@ -32,7 +34,7 @@ LIGAS_PRIORIDADE_1 = {
 LIGAS_PRIORIDADE_2 = {
     # Estaduais do Brasil e afins
     603: "Baiano", 624: "Carioca", 604: "Cearense", 477: "Gauchão",
-    621: "Mineiro",  # VERIFICAR: 629 (que você passou) é a Supercopa; veja nota no README/resposta
+    621: "Mineiro",  # VERIFICAR: 629 (que você passou) é a Supercopa; veja nota na resposta
     618: "Paranaense", 475: "Paulista", 476: "Copinha", 74: "Brasileirão Feminino",
     # Segundas divisões europeias e copas
     40: "Championship", 45: "FA Cup", 48: "EFL Cup", 141: "LaLiga 2",
@@ -125,6 +127,7 @@ def pct(valor) -> int:
 def analisar(jogos: list[dict]) -> list[dict]:
     candidatos = []
     for j in jogos:
+        time.sleep(PAUSA_ENTRE_REQUISICOES)  # evita erro 429 (limite de 10 req/min)
         try:
             resp = api_get("/predictions", {"fixture": j["id"]}).get("response", [])
         except Exception as e:
