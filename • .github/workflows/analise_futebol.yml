@@ -1,0 +1,31 @@
+name: Analise Futebol
+
+on:
+  schedule:
+    # 09:30 UTC = 06:30 em Recife/Brasília (UTC-3)
+    - cron: "30 9 * * *"
+  workflow_dispatch:  # permite rodar manualmente para teste
+
+jobs:
+  analise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar análise e enviar no Telegram
+        env:
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python analise_futebol.py
