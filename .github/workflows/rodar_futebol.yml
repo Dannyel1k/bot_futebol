@@ -4,11 +4,20 @@ on:
   schedule:
     - cron: '30 9 * * *'
   workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Escolha "completo" (futebol + telegram) ou "teste_telegram" (so testa envio)'
+        required: true
+        default: 'completo'
+        type: choice
+        options:
+          - completo
+          - teste_telegram
 
 jobs:
   analise:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,4 +35,5 @@ jobs:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python analise_futebol.py
+          MODO_EXECUCAO: ${{ github.event.inputs.modo || 'completo' }}
+        run: python -u analise_futebol.py
